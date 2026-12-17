@@ -1,0 +1,401 @@
+{
+  "schema": "ev-brake-energy/brake-system/v1",
+  "subcommand": "brake-system",
+  "title": "制动系统计算（简化工程估算）",
+  "inputs": {
+    "mass_kg": 1800.0,
+    "wheelbase_m": 2.8,
+    "cg_height_m": 0.52,
+    "front_static_ratio": 0.58,
+    "road_friction_coeff": 0.85,
+    "initial_speed_kmh": 80.0,
+    "wheel_radius_m": 0.32,
+    "pedal_ratio": 4.0,
+    "linkage_efficiency": 0.85,
+    "master_cylinder_diameter_mm": 22.0,
+    "front_piston_area_cm2": 25.0,
+    "rear_piston_area_cm2": 14.0,
+    "pad_friction_coeff": 0.38,
+    "front_disc_diameter_mm": 300.0,
+    "rear_disc_diameter_mm": 260.0,
+    "pad_height_mm": 50.0,
+    "front_disc_thickness_mm": 28.0,
+    "rear_disc_thickness_mm": 22.0,
+    "pad_clearance_mm": 0.15,
+    "line_compliance_volume_ml": 1.0,
+    "disc_material": "carbon_ceramic",
+    "disc_initial_temp_c": 35.0,
+    "motor_max_power_kw": 150.0,
+    "motor_max_torque_nm": 350.0,
+    "regen_ratio": 8.0,
+    "drivetrain_efficiency": 0.92,
+    "regen_efficiency_wheel_to_battery": 0.75,
+    "battery_charge_power_max_kw": 100.0,
+    "regen_max_fraction": 0.6,
+    "drive_axle": "front",
+    "regen_min_speed_kmh": 5.0,
+    "deceleration_mps2": 4.905,
+    "braking_intensity_z": 0.5,
+    "brake_force_split_beta": null
+  },
+  "input_sources": {
+    "mass_kg": "user",
+    "wheelbase_m": "user",
+    "cg_height_m": "user",
+    "front_static_ratio": "user",
+    "road_friction_coeff": "user",
+    "initial_speed_kmh": "user",
+    "wheel_radius_m": "default_example",
+    "pedal_ratio": "default_example",
+    "linkage_efficiency": "default_example",
+    "master_cylinder_diameter_mm": "default_example",
+    "front_piston_area_cm2": "default_example",
+    "rear_piston_area_cm2": "default_example",
+    "pad_friction_coeff": "default_example",
+    "front_disc_diameter_mm": "user",
+    "rear_disc_diameter_mm": "user",
+    "pad_height_mm": "user",
+    "front_disc_thickness_mm": "default_example",
+    "rear_disc_thickness_mm": "default_example",
+    "pad_clearance_mm": "default_example",
+    "line_compliance_volume_ml": "default_example",
+    "disc_material": "user",
+    "disc_initial_temp_c": "user",
+    "motor_max_power_kw": "user",
+    "motor_max_torque_nm": "user",
+    "regen_ratio": "default_example",
+    "drivetrain_efficiency": "default_example",
+    "regen_efficiency_wheel_to_battery": "default_example",
+    "battery_charge_power_max_kw": "user",
+    "regen_max_fraction": "user",
+    "drive_axle": "user",
+    "regen_min_speed_kmh": "default_example",
+    "deceleration_mps2": "derived_from_z",
+    "braking_intensity_z": "user",
+    "brake_force_split_beta": "derived_from_hardware"
+  },
+  "defaults_used": [
+    {
+      "parameter": "wheel_radius",
+      "value": 0.32,
+      "unit": "m",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "pedal_ratio",
+      "value": 4.0,
+      "unit": "-",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "linkage_efficiency",
+      "value": 0.85,
+      "unit": "-",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "master_cylinder_diameter",
+      "value": 22.0,
+      "unit": "mm",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "front_piston_area",
+      "value": 25.0,
+      "unit": "cm^2",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "rear_piston_area",
+      "value": 14.0,
+      "unit": "cm^2",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "pad_friction",
+      "value": 0.38,
+      "unit": "-",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "front_disc_thickness",
+      "value": 28.0,
+      "unit": "mm",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "rear_disc_thickness",
+      "value": 22.0,
+      "unit": "mm",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "pad_clearance",
+      "value": 0.15,
+      "unit": "mm",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "line_compliance",
+      "value": 1.0,
+      "unit": "mL",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "regen_ratio",
+      "value": 8.0,
+      "unit": "-",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "drivetrain_efficiency",
+      "value": 0.92,
+      "unit": "-",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "regen_efficiency",
+      "value": 0.75,
+      "unit": "-",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    },
+    {
+      "parameter": "regen_min_speed",
+      "value": 5.0,
+      "unit": "km/h",
+      "note": "示例值，车型参数口径请按实车/论文确认"
+    }
+  ],
+  "parameter_note": "未在命令行显式指定的参数使用示例默认值；示例值仅用于演示，车型参数口径请按实车/论文确认。",
+  "results": {
+    "operating_point": {
+      "braking_intensity_z": 0.5,
+      "deceleration_mps2": 4.905,
+      "total_brake_force_N": 8829.0,
+      "front_normal_load_N": 11881.311428571427,
+      "rear_normal_load_N": 5776.688571428572,
+      "gravity_mps2": 9.81
+    },
+    "distribution": {
+      "front_static_ratio": 0.58,
+      "rear_static_ratio": 0.42000000000000004,
+      "cg_height_to_wheelbase": 0.18571428571428572,
+      "beta_used": 0.6800870511425462,
+      "beta_source": "hardware_derived",
+      "beta_from_hardware": 0.6800870511425462,
+      "beta_hardware_front_term": 3125.0,
+      "beta_hardware_rear_term": 1470.0,
+      "ideal_front_ratio_at_operating_point": 0.6728571428571428,
+      "ideal_front_force_N": 5940.655714285714,
+      "ideal_rear_force_N": 2888.344285714286,
+      "actual_front_force_N": 6004.48857453754,
+      "actual_rear_force_N": 2824.5114254624596,
+      "front_adhesion_utilization": 0.5053725433118709,
+      "rear_adhesion_utilization": 0.48894992183453634,
+      "required_friction_coeff_max": 0.5053725433118709,
+      "road_friction_coeff": 0.85,
+      "synchronous_adhesion_coeff": 0.5389302753829412,
+      "front_lock_z": 0.9440286589839871,
+      "rear_lock_z": 0.7472213229564388,
+      "first_lock_axle": "rear",
+      "adhesion_limited_braking_intensity": 0.7472213229564388,
+      "adhesion_limited_decel_mps2": 7.330241178202665,
+      "ideal_I_curve": [
+        {
+          "z": 0.1,
+          "a_mps2": 0.9810000000000001,
+          "ideal_front_ratio": 0.5985714285714285,
+          "ideal_front_force_N": 1056.9574285714286,
+          "ideal_rear_force_N": 708.8425714285715,
+          "actual_front_force_N": 1200.897714907508,
+          "actual_rear_force_N": 564.902285092492
+        },
+        {
+          "z": 0.2,
+          "a_mps2": 1.9620000000000002,
+          "ideal_front_ratio": 0.6171428571428571,
+          "ideal_front_force_N": 2179.5017142857146,
+          "ideal_rear_force_N": 1352.098285714286,
+          "actual_front_force_N": 2401.795429815016,
+          "actual_rear_force_N": 1129.804570184984
+        },
+        {
+          "z": 0.3,
+          "a_mps2": 2.943,
+          "ideal_front_ratio": 0.6357142857142857,
+          "ideal_front_force_N": 3367.6328571428567,
+          "ideal_rear_force_N": 1929.767142857143,
+          "actual_front_force_N": 3602.693144722524,
+          "actual_rear_force_N": 1694.7068552774756
+        },
+        {
+          "z": 0.4,
+          "a_mps2": 3.9240000000000004,
+          "ideal_front_ratio": 0.6542857142857142,
+          "ideal_front_force_N": 4621.350857142857,
+          "ideal_rear_force_N": 2441.8491428571433,
+          "actual_front_force_N": 4803.590859630032,
+          "actual_rear_force_N": 2259.609140369968
+        },
+        {
+          "z": 0.5,
+          "a_mps2": 4.905,
+          "ideal_front_ratio": 0.6728571428571428,
+          "ideal_front_force_N": 5940.655714285714,
+          "ideal_rear_force_N": 2888.344285714286,
+          "actual_front_force_N": 6004.48857453754,
+          "actual_rear_force_N": 2824.5114254624596
+        },
+        {
+          "z": 0.6,
+          "a_mps2": 5.886,
+          "ideal_front_ratio": 0.6914285714285714,
+          "ideal_front_force_N": 7325.547428571428,
+          "ideal_rear_force_N": 3269.2525714285716,
+          "actual_front_force_N": 7205.386289445048,
+          "actual_rear_force_N": 3389.413710554951
+        },
+        {
+          "z": 0.7,
+          "a_mps2": 6.867,
+          "ideal_front_ratio": 0.71,
+          "ideal_front_force_N": 8776.025999999998,
+          "ideal_rear_force_N": 3584.574,
+          "actual_front_force_N": 8406.284004352556,
+          "actual_rear_force_N": 3954.315995647443
+        },
+        {
+          "z": 0.8,
+          "a_mps2": 7.848000000000001,
+          "ideal_front_ratio": 0.7285714285714285,
+          "ideal_front_force_N": 10292.09142857143,
+          "ideal_rear_force_N": 3834.308571428572,
+          "actual_front_force_N": 9607.181719260065,
+          "actual_rear_force_N": 4519.218280739936
+        },
+        {
+          "z": 0.9,
+          "a_mps2": 8.829,
+          "ideal_front_ratio": 0.7471428571428571,
+          "ideal_front_force_N": 11873.743714285714,
+          "ideal_rear_force_N": 4018.4562857142864,
+          "actual_front_force_N": 10808.079434167574,
+          "actual_rear_force_N": 5084.120565832428
+        },
+        {
+          "z": 1.0,
+          "a_mps2": 9.81,
+          "ideal_front_ratio": 0.7657142857142857,
+          "ideal_front_force_N": 13520.982857142857,
+          "ideal_rear_force_N": 4137.017142857144,
+          "actual_front_force_N": 12008.97714907508,
+          "actual_rear_force_N": 5649.022850924919
+        }
+      ]
+    },
+    "brake_hardware": {
+      "wheel_radius_m": 0.32,
+      "front_effective_radius_m": 0.125,
+      "rear_effective_radius_m": 0.105,
+      "front_wheel_brake_force_N": 3002.24428726877,
+      "rear_wheel_brake_force_N": 1412.2557127312298,
+      "front_wheel_torque_Nm": 960.7181719260064,
+      "rear_wheel_torque_Nm": 451.92182807399354,
+      "front_caliper_clamp_force_N": 10112.822862379016,
+      "rear_caliper_clamp_force_N": 5663.180802932249,
+      "front_line_pressure_MPa": 4.0451291449516065,
+      "rear_line_pressure_MPa": 4.0451291449516065,
+      "adopted_line_pressure_MPa": 4.0451291449516065,
+      "pressure_mismatch_MPa": 0.0,
+      "master_cylinder_area_mm2": 380.132711084365,
+      "pedal_force_front_N": 452.2605613402451,
+      "pedal_force_rear_N": 452.26056134024515,
+      "pedal_force_N": 452.26056134024515,
+      "master_cylinder_stroke_mm": 8.78640512275918,
+      "pedal_travel_mm": 35.14562049103672,
+      "fluid_volume_ml": {
+        "front_axle_ml": 1.5,
+        "rear_axle_ml": 0.84,
+        "line_compliance_ml": 1.0,
+        "total_ml": 3.34
+      }
+    },
+    "thermal": {
+      "kinetic_energy_J": 444444.44444444444,
+      "kinetic_energy_Wh": 123.45679012345678,
+      "disc_material": "carbon_ceramic",
+      "disc_material_label": "碳陶",
+      "disc_density_kg_m3": 2500.0,
+      "disc_specific_heat_j_kgk": 800.0,
+      "disc_initial_temp_c": 35.0,
+      "front_disc_mass_kg": 2.7488935718910685,
+      "rear_disc_mass_kg": 1.814269757448106,
+      "pure_friction": {
+        "axle_front_energy_J": 302260.9116189094,
+        "axle_rear_energy_J": 142183.53282553502,
+        "per_front_disc_J": 151130.4558094547,
+        "per_rear_disc_J": 71091.76641276751,
+        "front_disc_temp_rise_K": 68.72331169658848,
+        "rear_disc_temp_rise_K": 48.980978518295785,
+        "front_disc_final_temp_c": 103.72331169658848,
+        "rear_disc_final_temp_c": 83.98097851829579
+      },
+      "with_regen": {
+        "regen_wheel_energy_J": 265625.0,
+        "residual_friction_energy_J": 178819.44444444444,
+        "axle_front_energy_J": 121612.78865917058,
+        "axle_rear_energy_J": 57206.655785273855,
+        "per_front_disc_J": 60806.39432958529,
+        "per_rear_disc_J": 28603.327892636928,
+        "front_disc_temp_rise_K": 27.65039494042427,
+        "rear_disc_temp_rise_K": 19.70719057572057,
+        "front_disc_final_temp_c": 62.65039494042427,
+        "rear_disc_final_temp_c": 54.707190575720574
+      }
+    },
+    "regen": {
+      "kinetic_energy_J": 444444.44444444444,
+      "driven_axle": "front",
+      "envelope": {
+        "torque_limited_force_N": 8050.0,
+        "motor_power_limited_force_at_v0_N": 6210.0,
+        "base_speed_kmh": 61.714285714285715,
+        "battery_charge_limited_force_at_v0_N": 6000.000000000001,
+        "stability_fraction_cap_force_N": 5297.400000000001,
+        "adhesion_cap_driven_axle_N": 10099.114714285713,
+        "regen_min_speed_kmh": 5.0,
+        "regen_min_speed_force_N": 0.0
+      },
+      "wheel_regen_energy_J": 265625.0,
+      "wheel_regen_energy_Wh": 73.78472222222223,
+      "battery_regen_energy_J": 199218.75,
+      "battery_regen_energy_Wh": 55.338541666666664,
+      "recovery_ratio_wheel": 0.59765625,
+      "recovery_ratio_battery": 0.4482421875,
+      "peak_wheel_regen_power_kw": 117.72000000000001,
+      "peak_motor_regen_torque_Nm": 194.94432000000003,
+      "friction_residual_energy_J": 178819.44444444444,
+      "stopping_distance_m": 50.339160091113875
+    }
+  },
+  "warnings": [],
+  "assumptions": [
+    "车辆视为刚体，忽略悬架/俯仰变形，制动时轴荷按静态分配比例与质心高度做线性转移。",
+    "忽略空气阻力、滚动阻力与旋转质量换算系数对制动需求的贡献，制动力与能量按 F = m·a 与 E = ½·m·v0² 估算。",
+    "单次制动从初速度匀减速至静止；制动盘温升按绝热、盘体温度均匀估算，未计对流/辐射散热、局部热斑与连续制动热衰退。",
+    "制动器扭矩按简化模型 T = 2·μ_p·(p·A_p)·R_eff，R_eff 取摩擦环中径 (R_o + R_i)/2；未计摩擦系数随温度/速度变化、活塞回位与卡钳刚度。",
+    "管路压力按静态理想建立，不含真空/电子助力器；踏板行程按两侧衬块间隙补偿容积 + 管路膨胀容积粗估，不含机构空行程。",
+    "回馈计算假设恒定减速度制动过程中回馈持续可用，同时受电机扭矩、电机功率、电池充电功率、稳定性比例上限、驱动轴附着与最低车速阈值（车速不高于阈值时回馈力为 0）约束；能量转换用常数效率。",
+    "未建模电池 SOC/温度对充电功率的限制、前后轴制动力再分配（EBD/电子制动混合）与电机/电池动态响应。",
+    "未在命令行显式指定的参数使用示例默认值；示例值仅用于演示，车型参数口径请按实车/论文确认。"
+  ],
+  "not_evaluated": [
+    "制动距离、制动时间与法规认证判定（如 GB 21670 / ECE R13 附着系数利用曲线、失效工况、驻车制动等）。",
+    "ABS/EBD/ESC 控制策略、制动力分配阀匹配、踏板感与助力器选型。",
+    "制动器热衰退、连续/赛道工况循环温升、热应力与热疲劳寿命。",
+    "摩擦材料磨损、NVH、制动噪声与抖动。",
+    "电池低温限充、SOC 窗口、BMS 限功率与回馈扭矩协调（blending）控制。",
+    "轮胎附着系数随滑移率/载荷/温度变化与悬架动态非线性。"
+  ],
+  "disclaimer": "本结果为简化工程估算，仅用于教学、方案对比与初步核算；数值受输入参数与模型假设影响较大，不替代实车试验、法规认证、最终制动安全认证或零部件选型决策。"
+}
