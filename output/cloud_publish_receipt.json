@@ -1,0 +1,72 @@
+{
+  "skill": "ev-brake-energy",
+  "version": "1.0.0",
+  "cloud": {
+    "provider": "bohrium",
+    "skill_id": 2585,
+    "name": "ev-brake-energy",
+    "version_label": "1.0.0",
+    "version_id": "skillver_6qk6ybfJqTIOHCdnqx3hCQcL",
+    "version_number": 1,
+    "source_draft_revision": 1,
+    "published_at_utc": "2026-12-17T18:49:20.767Z",
+    "staging_id": "3764c77f-2066-4029-b8d9-4b02524d23e5",
+    "preflight_conflict": null,
+    "publish_check": {
+      "publishable": true,
+      "checksum_algorithm": "sha256-v1",
+      "checksum": "874b4d6d9b997f3659f026a68826ec83e169dd928f11cc1a84069e261b0d299f",
+      "file_count": 6,
+      "total_size_bytes": 169200,
+      "checks": {
+        "draft_revision": "passed",
+        "skill_md": "passed",
+        "manifest": "passed",
+        "file_integrity": "passed",
+        "package": "passed"
+      },
+      "issues": []
+    },
+    "visibility": {
+      "private_receipt": {"ok": true, "visibility": "private"},
+      "public_receipt": {"ok": true, "visibility": "public"},
+      "list_meta": {"visibility": "public", "current_published_version_id": "skillver_6qk6ybfJqTIOHCdnqx3hCQcL"},
+      "scix_visible": false,
+      "certified": false
+    },
+    "package": {
+      "files": [
+        "SKILL.md",
+        "README.md",
+        "LICENSE",
+        "scripts/ev_calc.py",
+        "references/formulas.md",
+        "references/example_cycle.csv",
+        "tests/test_ev_calc.py"
+      ],
+      "zip_bytes": 53452,
+      "zip_sha256": "d7b8550b62687c6f6639794da8013048bce08398da906d353d92bf638a5e65b2"
+    }
+  },
+  "github": {
+    "repo": "shen1950/ev-brake-energy",
+    "url": "https://github.com/shen1950/ev-brake-energy",
+    "visibility": "public",
+    "default_branch": "main",
+    "remote": "git@github.com:shen1950/ev-brake-energy.git",
+    "initial_commit": "893104c",
+    "initial_commit_subject": "feat: add ev-brake-energy skill with brake system and lap energy calculators"
+  },
+  "local_install": {
+    "path": "<user-home>/.bohrium/skills/ev-brake-energy/",
+    "note": "<user-home>/.bohrium 经 Python os.lstat 与 PowerShell Attributes 两种方法核对均为真实目录（非 Junction）；仅新建本 Skill 子目录，未改动其他目录。",
+    "files_sha256": {
+      "SKILL.md": "5dc15bae6254c79d5b491bd2841edb966eb1a1682b5d8344fe7460ed8175e6d9",
+      "LICENSE": "fa11e44aec19b80ebe56e87dba369e55c53c256c7c827ac92f66ea0ee7f3c64a",
+      "scripts/ev_calc.py": "33cc8a89a80896eaa6e91beac617b0d48c302b00ee71b215d3c1555b86b29501",
+      "references/formulas.md": "c93b71ba879f1ee19e2c3cdb6093caa32c2155b08f15e0b75e97b46ecd99dfa4",
+      "references/example_cycle.csv": "6fae4df7f519868ed594dee57a32aa35fd9a8937822784fb07755161836d76aa"
+    },
+    "readback_match": true
+  }
+}
